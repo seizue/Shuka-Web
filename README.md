@@ -19,6 +19,7 @@ The site runs at `http://localhost:8080` with no build step or dependencies requ
 - `.nojekyll`: Disables Jekyll processing so GitHub Pages serves static files directly
 - `.github/workflows/deploy.yml`: Deploys the site to GitHub Pages on pushes to `main`
 - `.github/workflows/sync-release.yml`: Syncs the latest `seizue/Shuka` release tag, download URLs, and repo tags
+- `.github/dependabot.yml`: Dependabot config to keep GitHub Actions versions up to date
 
 ### License
 
