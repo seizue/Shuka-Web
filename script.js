@@ -75,93 +75,7 @@
     });
   });
 
-  // 4. Supported Sites Data & Filtering
-  var SITES = [
-    { name: "52shuku.net", url: "https://www.52shuku.net", type: "chinese" },
-    { name: "69shuba.com", url: "https://www.69shuba.com/", type: "chinese" },
-    { name: "biquge.tw", url: "https://www.biquge.tw/", type: "chinese" },
-    { name: "czbooks.net", url: "https://czbooks.net", type: "chinese" },
-    { name: "danmei.com", url: "https://m.danmei.com", type: "chinese" },
-    { name: "dmxs.org", url: "https://www.dmxs.org", type: "chinese" },
-    { name: "ishuku.net", url: "https://ishuku.net", type: "chinese" },
-    { name: "jpxs123.com", url: "https://jpxs123.com", type: "chinese" },
-    { name: "m.fushuw.org", url: "https://m.fushuw.org", type: "chinese" },
-    { name: "quanben.io", url: "https://www.quanben.io", type: "chinese" },
-    { name: "shubaow.net", url: "https://www.shubaow.net/", type: "chinese" },
-    { name: "sto9.com", url: "https://sto9.com", type: "chinese" },
-    { name: "uukanshu.cc", url: "https://uukanshu.cc", type: "chinese" },
-    { name: "xbanxia.cc", url: "https://www.xbanxia.cc/", type: "chinese" },
-    { name: "yamibo.com", url: "https://www.yamibo.com/novel/list", type: "chinese" },
-    { name: "zhenhunxiaoshuo.com", url: "https://www.zhenhunxiaoshuo.com/", type: "chinese" },
-    { name: "arcis.fun", url: "https://arcis.fun", type: "pretranslated" },
-    { name: "mtl-novel.com", url: "https://mtl-novel.com", type: "pretranslated" },
-    { name: "mtlverse.com", url: "https://mtlverse.com", type: "pretranslated" },
-    { name: "noveldex.io", url: "https://noveldex.io", type: "pretranslated" },
-    { name: "wtr-lab.com", url: "https://wtr-lab.com", type: "pretranslated" }
-  ];
-
-  var sitesGrid = document.getElementById("sites-grid");
-  var sitesEmpty = document.getElementById("sites-empty");
-  var filterButtons = document.querySelectorAll(".filter-btn");
-  var siteSearch = document.getElementById("site-search");
-  var activeFilter = "all";
-
-  function renderSites() {
-    if (!sitesGrid) return;
-    var query = siteSearch ? siteSearch.value.trim().toLowerCase() : "";
-
-    var filtered = SITES.filter(function (site) {
-      var matchesType = activeFilter === "all" || site.type === activeFilter;
-      var matchesQuery = !query || site.name.toLowerCase().indexOf(query) !== -1;
-      return matchesType && matchesQuery;
-    });
-
-    sitesGrid.innerHTML = "";
-
-    filtered.forEach(function (site) {
-      var link = document.createElement("a");
-      link.className = "site-card";
-      link.href = site.url;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-
-      var domain = document.createElement("span");
-      domain.className = "site-domain";
-      domain.textContent = site.name;
-
-      var badge = document.createElement("span");
-      badge.className = "site-badge";
-      badge.textContent = site.type === "chinese" ? "ZH -> EN" : "EN MTL";
-
-      link.appendChild(domain);
-      link.appendChild(badge);
-      sitesGrid.appendChild(link);
-    });
-
-    if (sitesEmpty) {
-      sitesEmpty.hidden = filtered.length > 0;
-    }
-  }
-
-  filterButtons.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      activeFilter = btn.getAttribute("data-filter") || "all";
-      filterButtons.forEach(function (b) {
-        var isActive = b === btn;
-        b.classList.toggle("active", isActive);
-        b.setAttribute("aria-pressed", String(isActive));
-      });
-      renderSites();
-    });
-  });
-
-  if (siteSearch) {
-    siteSearch.addEventListener("input", renderSites);
-  }
-
-  renderSites();
-
-  // 5. Build Command Tabs & Copy Button
+  // 4. Build Command Tabs & Copy Button
   var BUILD_COMMANDS = {
     release: "git clone https://github.com/seizue/Shuka.git\ncd Shuka\ndotnet build -c Release",
     windows:
@@ -208,7 +122,7 @@
     });
   }
 
-  // 6. Live GitHub Release Sync (non-blocking, static fallback already present)
+  // 5. Live GitHub Release Sync (non-blocking, static fallback already present)
   fetch("https://api.github.com/repos/seizue/Shuka/releases/latest", {
     headers: { Accept: "application/vnd.github+json" }
   })

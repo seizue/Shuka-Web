@@ -12,9 +12,9 @@ The site runs at `http://localhost:8080` with no build step or dependencies requ
 
 ## Project structure
 
-- `index.html`: Landing page markup, feature sections, supported sites directory, downloads, and build instructions
+- `index.html`: Landing page markup, feature sections, supported sites link, downloads, and build instructions
 - `styles.css`: Minimalist monochrome styles with light mode default and AMOLED `#000000` dark theme
-- `script.js`: Theme preference persistence, site filtering/search, clipboard copy, and live GitHub Release sync
+- `script.js`: Theme preference persistence, clipboard copy, and live GitHub Release sync
 - `favicon.svg`: Official Shuka lily icon referenced in the header, footer, and browser tab
 - `.nojekyll`: Disables Jekyll processing so GitHub Pages serves static files directly
 - `.github/workflows/deploy.yml`: Deploys the site to GitHub Pages on pushes to `main`
