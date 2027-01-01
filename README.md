@@ -8,7 +8,7 @@ This repository is the official website for **[seizue/Shuka](https://github.com/
 python -m http.server 8080
 ```
 
-The site runs at `http://localhost:8080` with no build step or dependencies required. Verify script syntax with `node --check script.js` if Node.js is installed.
+The site runs at `http://localhost:8080` with no build step or dependencies required.
 
 ## Project structure
 
@@ -19,4 +19,8 @@ The site runs at `http://localhost:8080` with no build step or dependencies requ
 - `.nojekyll`: Disables Jekyll processing so GitHub Pages serves static files directly
 - `.github/workflows/deploy.yml`: Deploys the site to GitHub Pages on pushes to `main`
 - `.github/workflows/sync-release.yml`: Syncs the latest `seizue/Shuka` release tag, download URLs, and repo tags
-- `LICENSE`: MIT License
+
+### License
+
+Released under the [MIT License](LICENSE).
+
