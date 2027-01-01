@@ -20,9 +20,3 @@ The site runs at `http://localhost:8080` with no build step or dependencies requ
 - `.github/workflows/deploy.yml`: Deploys the site to GitHub Pages on pushes to `main`
 - `.github/workflows/sync-release.yml`: Syncs the latest `seizue/Shuka` release tag, download URLs, and repo tags
 - `LICENSE`: MIT License
-
-## GitHub Pages
-
-1. In **Settings → Pages**, set **Source** to **GitHub Actions**.
-2. In **Settings → Actions → General → Workflow permissions**, select **Read and write permissions** so `sync-release.yml` can commit updated fallback links, push matching tags, and trigger `deploy.yml`.
-3. *(Optional)* Dispatch `shuka-release` from `seizue/Shuka`'s release workflow via `repository_dispatch` for immediate tag syncing instead of waiting for the 6-hour schedule.
