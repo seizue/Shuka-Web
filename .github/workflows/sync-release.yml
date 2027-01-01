@@ -1,0 +1,129 @@
+name: Sync Shuka Release
+
+on:
+  schedule:
+    # Check seizue/Shuka for new releases every 6 hours
+    - cron: "0 */6 * * *"
+  repository_dispatch:
+    # Optional instant trigger from seizue/Shuka release workflow
+    types: [shuka-release]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: sync-shuka-release
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Fetch latest Shuka release and update static fallback
+        id: sync
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import re
+          import urllib.request
+
+          url = "https://api.github.com/repos/seizue/Shuka/releases/latest"
+          req = urllib.request.Request(
+              url,
+              headers={
+                  "Accept": "application/vnd.github+json",
+                  "Authorization": f"Bearer {os.environ['GH_TOKEN']}",
+                  "User-Agent": "Shuka-Web-Sync",
+              },
+          )
+          with urllib.request.urlopen(req, timeout=30) as resp:
+              release = json.loads(resp.read().decode("utf-8"))
+
+          tag = release.get("tag_name")
+          if not tag:
+              raise SystemExit("No tag_name found in latest release")
+
+          assets = release.get("assets", [])
+
+          def find_asset(prefix: str, ext: str) -> str | None:
+              for a in assets:
+                  name = a.get("name", "")
+                  if name.startswith(prefix) and name.endswith(ext):
+                      return a.get("browser_download_url")
+              return None
+
+          win_exe = find_asset("Shuka-Windows-", ".exe")
+          win_zip = find_asset("Shuka-Windows-", ".zip")
+          android_apk = find_asset("Shuka-Android-", ".apk")
+          android_zip = find_asset("Shuka-Android-", ".zip")
+
+          with open("index.html", "r", encoding="utf-8") as f:
+              html = f.read()
+
+          updated = html
+          updated = re.sub(
+              r'(<span class="badge" id="release-badge">)[^<]+(</span>)',
+              rf"\g<1>{tag}\g<2>",
+              updated,
+              count=1,
+          )
+          updated = re.sub(
+              r'(<span id="download-version" class="mono-inline">)[^<]+(</span>)',
+              rf"\g<1>{tag}\g<2>",
+              updated,
+              count=1,
+          )
+
+          for elem_id, asset_url in [
+              ("win-exe-link", win_exe),
+              ("win-zip-link", win_zip),
+              ("android-apk-link", android_apk),
+              ("android-zip-link", android_zip),
+          ]:
+              if asset_url:
+                  updated = re.sub(
+                      rf'(<a id="{elem_id}" href=")[^"]+(")',
+                      rf"\g<1>{asset_url}\g<2>",
+                      updated,
+                      count=1,
+                  )
+
+          changed = updated != html
+          if changed:
+              with open("index.html", "w", encoding="utf-8") as f:
+                  f.write(updated)
+
+          gh_out = os.environ["GITHUB_OUTPUT"]
+          with open(gh_out, "a", encoding="utf-8") as f:
+              f.write(f"tag={tag}\n")
+              f.write(f"changed={'true' if changed else 'false'}\n")
+          PY
+
+      - name: Commit, tag, and trigger Pages deploy
+        if: steps.sync.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          LATEST_TAG: ${{ steps.sync.outputs.tag }}
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add index.html
+          git commit -m "chore: sync Shuka release ${LATEST_TAG}"
+
+          if ! git rev-parse "${LATEST_TAG}" >/dev/null 2>&1; then
+            git tag -a "${LATEST_TAG}" -m "Shuka ${LATEST_TAG}"
+          fi
+
+          git push origin "HEAD:${{ github.ref_name }}" --follow-tags
+          gh workflow run deploy.yml --ref "${{ github.ref_name }}"

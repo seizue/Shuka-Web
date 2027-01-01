@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shuka — Web Novel Downloader &amp; MTL EPUB Converter</title>
+  <meta name="description" content="A cross-platform web novel downloader and machine translation (MTL) tool that converts Chinese web novels into English EPUBs for any e-reader.">
+  <meta name="theme-color" content="#FFFFFF" id="meta-theme-color">
+  <meta property="og:title" content="Shuka — Web Novel Downloader &amp; MTL EPUB Converter">
+  <meta property="og:description" content="Convert Chinese web novels into English EPUBs for any e-reader. Available as a Windows PowerShell CLI and an Android app built with .NET MAUI.">
+  <meta property="og:type" content="website">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('shuka-theme');
+        var theme = saved === 'dark' ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', theme);
+        var meta = document.getElementById('meta-theme-color');
+        if (meta) meta.setAttribute('content', theme === 'dark' ? '#000000' : '#FFFFFF');
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Shuka Home">
+        <img src="./favicon.svg" alt="" class="brand-icon" width="24" height="24">
+        <span class="brand-name">Shuka</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="#engines">Engines</a>
+        <a href="#sites">Sites</a>
+        <a href="#download">Download</a>
+        <a href="#build">Build</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Switch to AMOLED dark theme" title="Toggle theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"/>
+          </svg>
+        </button>
+
+        <a href="https://github.com/seizue/Shuka" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="GitHub repository">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65S8.93 17.38 9 18v4"/>
+            <path d="M9 18c-4.51 2-5-2-7-2"/>
+          </svg>
+        </a>
+
+        <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg class="icon-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+          <svg class="icon-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <path d="M6 6l12 12M18 6L6 18"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile navigation" hidden>
+      <a href="#features">Features</a>
+      <a href="#engines">Engines</a>
+      <a href="#sites">Sites</a>
+      <a href="#download">Download</a>
+      <a href="#build">Build</a>
+      <a href="https://github.com/seizue/Shuka" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section id="top" class="hero section">
+      <div class="container">
+        <div class="meta-row">
+          <span class="badge" id="release-badge">v1.1.20</span>
+          <span class="meta-sep" aria-hidden="true">/</span>
+          <span class="meta-item">Windows CLI &amp; Android</span>
+          <span class="meta-sep" aria-hidden="true">/</span>
+          <span class="meta-item">MIT License</span>
+        </div>
+
+        <h1 class="hero-title">Chinese web novels to English EPUBs.</h1>
+        <p class="hero-subtitle">
+          A cross-platform web novel downloader and machine translation tool built on .NET 10. Paste a novel URL, translate through free scrapers, your own API keys, or offline local AI, and read cleanly on any e-reader.
+        </p>
+
+        <div class="hero-actions">
+          <a href="#download" class="btn btn-primary">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 4v12M7 11l5 5 5-5M5 20h14"/>
+            </svg>
+            <span>Download</span>
+          </a>
+          <a href="https://github.com/seizue/Shuka" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+            <span>View Source</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17L17 7M9 7h8v8"/>
+            </svg>
+          </a>
+        </div>
+
+        <!-- Minimalist Terminal & Pipeline Preview -->
+        <div class="preview-panel">
+          <div class="preview-bar">
+            <div class="preview-tabs" role="tablist" aria-label="Shuka workflow preview">
+              <button type="button" class="preview-tab active" role="tab" aria-selected="true" data-preview="cli">Windows CLI</button>
+              <button type="button" class="preview-tab" role="tab" aria-selected="false" data-preview="pipeline">Pipeline</button>
+            </div>
+            <span class="preview-tag">Shuka.Core · ITextTranslator</span>
+          </div>
+
+          <div class="preview-body" id="preview-cli" role="tabpanel">
+            <pre class="terminal-pre"><code><span class="t-muted">$</span> Shuka.exe
+<span class="t-muted">[source]</span>   https://www.69shuba.com/book/90417.htm
+<span class="t-muted">[engine]</span>   Primary: BYOK (DeepL)  |  Fallback: Local AI (Qwen / LLamaSharp)
+<span class="t-muted">[001/420]</span>  Saved chapter_001.json
+<span class="t-muted">[084/420]</span>  Rate limit reached on primary -&gt; failing over to Local AI
+<span class="t-muted">[420/420]</span>  All chapters translated and persisted chapter-by-chapter
+<span class="t-strong">[epub]</span>     Generated output: novel.epub (cover embedded)</code></pre>
+          </div>
+
+          <div class="preview-body" id="preview-pipeline" role="tabpanel" hidden>
+            <div class="pipeline-grid">
+              <div class="pipeline-step">
+                <span class="step-num">01</span>
+                <h3>Paste URL</h3>
+                <p>Detects any of 21 supported Chinese or pre-translated MTL sources.</p>
+              </div>
+              <div class="pipeline-step">
+                <span class="step-num">02</span>
+                <h3>Gentle Scrape</h3>
+                <p>Paces requests and writes every chapter to disk for safe resuming.</p>
+              </div>
+              <div class="pipeline-step">
+                <span class="step-num">03</span>
+                <h3>Auto Failover</h3>
+                <p>Routes through <code>ITextTranslator</code> with silent backup switching.</p>
+              </div>
+              <div class="pipeline-step">
+                <span class="step-num">04</span>
+                <h3>Build EPUB</h3>
+                <p>Packages clean chapters and custom covers into a standard <code>.epub</code>.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section border-top">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Capabilities</span>
+          <h2>Built for long-form reading without interruptions.</h2>
+        </div>
+
+        <div class="bento-grid">
+          <article class="bento-card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 7h10M9 4v3M6.5 7c.5 3.5 2.5 6 5.5 7.5M11.5 7c-.6 2.5-2.2 5-4.5 6.8"/>
+                <path d="M13 19l3.5-8 3.5 8M14.2 16.5h4.6"/>
+              </svg>
+            </div>
+            <h3>Multiple translation engines</h3>
+            <p>Choose free web scrapers, bring your own API key (DeepL, Azure, OpenAI, Claude, Gemini), Playwright Google Translate, or run offline local AI models.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 8h11l-3-3M20 16H9l3 3"/>
+              </svg>
+            </div>
+            <h3>Automatic failover</h3>
+            <p>If a translation provider hits rate limits mid-download, Shuka silently switches to a backup engine so multi-hundred-chapter novels never stall.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14M12 5v14"/>
+                <rect x="4" y="4" width="16" height="16" rx="2"/>
+              </svg>
+            </div>
+            <h3>Chapter-by-chapter resume</h3>
+            <p>Downloads are paced gently and persisted to disk as each chapter completes, letting you pause or resume interrupted runs without losing progress.</p>
+          </article>
+
+          <article class="bento-card">
+            <div class="card-icon">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="4" y="4" width="16" height="16" rx="2"/>
+                <circle cx="9" cy="9.5" r="1.5"/>
+                <path d="M4 16l5-4.5 3.5 3 2.5-2 5 4.5"/>
+              </svg>
+            </div>
+            <h3>Rebuild EPUB covers</h3>
+            <p>Replace any existing <code>.epub</code> cover using an image URL, a local file, or Shuka&rsquo;s generated default cover without re-downloading chapters.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Translation Engines & Platforms -->
+    <section id="engines" class="section border-top">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Translation Pipeline</span>
+          <h2>Shared core across Windows and Android.</h2>
+          <p class="section-desc">
+            Every engine runs behind the shared <code>ITextTranslator</code> interface in <code>Shuka.Core</code>, keeping translation behavior consistent across desktop and mobile.
+          </p>
+        </div>
+
+        <div class="engine-list">
+          <div class="engine-row">
+            <div class="engine-name">
+              <span class="mono-tag">BYOK</span>
+              <h3>Bring Your Own API Key</h3>
+            </div>
+            <p>DeepL, Azure Translator, OpenAI / ChatGPT, Claude, and Gemini. Keys are stored locally and encrypted at rest.</p>
+            <span class="engine-scope">Windows &amp; Android</span>
+          </div>
+
+          <div class="engine-row">
+            <div class="engine-name">
+              <span class="mono-tag">LOCAL</span>
+              <h3>On-Device Local AI</h3>
+            </div>
+            <p>Fully offline translation using local Qwen models via LLamaSharp. No API keys, no network dependency, and no quota limits.</p>
+            <span class="engine-scope">Windows CLI</span>
+          </div>
+
+          <div class="engine-row">
+            <div class="engine-name">
+              <span class="mono-tag">WEB</span>
+              <h3>Browser &amp; Free Scrapers</h3>
+            </div>
+            <p>Playwright-driven <code>translate.google.com</code> on Windows alongside built-in free scrapers with gentle request pacing.</p>
+            <span class="engine-scope">Windows / Cross-Platform</span>
+          </div>
+        </div>
+
+        <div class="callout">
+          <div class="callout-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/>
+              <path d="M12 11v5M12 8h.01"/>
+            </svg>
+          </div>
+          <div>
+            <strong>Large novels (400–1000+ chapters):</strong> Mobile OS background limits and network throttling slow down long runs on Android. For large novels, the <strong>Windows PowerShell CLI</strong> runs uncapped in the background and can fall back to unlimited offline Local AI.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Supported Sites -->
+    <section id="sites" class="section border-top">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Supported Sources</span>
+          <h2>21 supported novel sites.</h2>
+          <p class="section-desc">
+            Includes 16 Chinese source sites for machine translation and 5 pre-translated English MTL sources downloaded as-is.
+          </p>
+        </div>
+
+        <div class="sites-controls">
+          <div class="filter-group" role="tablist" aria-label="Filter supported sites">
+            <button type="button" class="filter-btn active" data-filter="all" aria-pressed="true">All (21)</button>
+            <button type="button" class="filter-btn" data-filter="chinese" aria-pressed="false">Chinese MTL (16)</button>
+            <button type="button" class="filter-btn" data-filter="pretranslated" aria-pressed="false">Pre-translated (5)</button>
+          </div>
+
+          <label class="search-box" aria-label="Filter sites by domain">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="7"/>
+              <path d="M20 20l-3.5-3.5"/>
+            </svg>
+            <input type="search" id="site-search" placeholder="Search domain..." autocomplete="off">
+          </label>
+        </div>
+
+        <div class="sites-grid" id="sites-grid" aria-live="polite"></div>
+        <p class="sites-empty" id="sites-empty" hidden>No matching sites found.</p>
+
+        <p class="disclaimer">
+          Shuka is not affiliated with any listed source. All content belongs to its respective owners and is accessed for personal, non-commercial use only.
+        </p>
+      </div>
+    </section>
+
+    <!-- Download -->
+    <section id="download" class="section border-top">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Releases</span>
+          <h2>Download Shuka <span id="download-version" class="mono-inline">v1.1.20</span></h2>
+          <p class="section-desc">
+            Pre-built binaries are published on GitHub Releases for Windows (x64) and Android.
+          </p>
+        </div>
+
+        <div class="download-grid">
+          <article class="download-card">
+            <div class="download-head">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="4" width="18" height="14" rx="2"/>
+                  <path d="M8 20h8M12 18v2"/>
+                  <path d="M7 9l2.5 2L7 13M11.5 13H15"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Windows PowerShell CLI</h3>
+                <span class="platform-meta">win-x64 · Self-contained · Local AI &amp; Playwright</span>
+              </div>
+            </div>
+            <p>Recommended for large novels (300–1000+ chapters), offline Local AI translation, and browser-based Google Translate.</p>
+            <div class="download-actions">
+              <a id="win-exe-link" href="https://github.com/seizue/Shuka/releases/download/v1.1.20/Shuka-Windows-v1.1.20.exe" class="btn btn-primary">
+                <span>Installer (.exe)</span>
+              </a>
+              <a id="win-zip-link" href="https://github.com/seizue/Shuka/releases/download/v1.1.20/Shuka-Windows-v1.1.20.zip" class="btn btn-secondary">
+                <span>Portable (.zip)</span>
+              </a>
+            </div>
+          </article>
+
+          <article class="download-card">
+            <div class="download-head">
+              <div class="card-icon">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="7" y="2.5" width="10" height="19" rx="2"/>
+                  <path d="M11 18.5h2"/>
+                </svg>
+              </div>
+              <div>
+                <h3>Android App</h3>
+                <span class="platform-meta">.NET MAUI · APK · Shared Shuka.Core</span>
+              </div>
+            </div>
+            <p>Portable on-the-go downloader and reader prep using free scrapers or encrypted BYOK translation keys.</p>
+            <div class="download-actions">
+              <a id="android-apk-link" href="https://github.com/seizue/Shuka/releases/download/v1.1.20/Shuka-Android-v1.1.20.apk" class="btn btn-primary">
+                <span>Package (.apk)</span>
+              </a>
+              <a id="android-zip-link" href="https://github.com/seizue/Shuka/releases/download/v1.1.20/Shuka-Android-v1.1.20.zip" class="btn btn-secondary">
+                <span>Archive (.zip)</span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <div class="release-footer">
+          <a href="https://github.com/seizue/Shuka/releases" target="_blank" rel="noopener noreferrer" class="text-link">
+            <span>Browse all releases and release notes on GitHub</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M7 17L17 7M9 7h8v8"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Build from Source -->
+    <section id="build" class="section border-top">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-label">Source</span>
+          <h2>Build from source.</h2>
+          <p class="section-desc">
+            Requires the <a href="https://dotnet.microsoft.com/download/dotnet/10.0" target="_blank" rel="noopener noreferrer" class="inline-link">.NET 10 SDK</a>. Windows installer builds also use <a href="https://jrsoftware.org/isinfo.php" target="_blank" rel="noopener noreferrer" class="inline-link">Inno Setup</a>.
+          </p>
+        </div>
+
+        <div class="code-panel">
+          <div class="preview-bar">
+            <div class="preview-tabs" role="tablist" aria-label="Build target commands">
+              <button type="button" class="build-tab active" role="tab" aria-selected="true" data-build="release">Solution</button>
+              <button type="button" class="build-tab" role="tab" aria-selected="false" data-build="windows">Windows Installer</button>
+              <button type="button" class="build-tab" role="tab" aria-selected="false" data-build="android">Android APK</button>
+            </div>
+            <button type="button" class="copy-btn" id="copy-build-btn" aria-label="Copy build commands">
+              <svg class="icon-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="1.5"/>
+                <path d="M5 15H4a1.5 1.5 0 0 1-1.5-1.5v-9A1.5 1.5 0 0 1 4 3h9A1.5 1.5 0 0 1 14.5 4.5V5"/>
+              </svg>
+              <svg class="icon-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12.5l4.5 4.5L19 7.5"/>
+              </svg>
+              <span id="copy-label">Copy</span>
+            </button>
+          </div>
+
+          <pre class="code-pre"><code id="build-code">git clone https://github.com/seizue/Shuka.git
+cd Shuka
+dotnet build -c Release</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer border-top">
+    <div class="container footer-inner">
+      <div class="footer-left">
+        <img src="./favicon.svg" alt="" class="footer-icon" width="18" height="18">
+        <span class="brand-name">Shuka</span>
+        <span class="meta-sep" aria-hidden="true">·</span>
+        <span class="footer-meta">MIT License</span>
+      </div>
+
+      <nav class="footer-links" aria-label="Repository links">
+        <a href="https://github.com/seizue/Shuka" target="_blank" rel="noopener noreferrer">Repository</a>
+        <a href="https://github.com/seizue/Shuka/releases" target="_blank" rel="noopener noreferrer">Releases</a>
+        <a href="https://github.com/seizue/Shuka/blob/main/Supported_Sites.md" target="_blank" rel="noopener noreferrer">Supported Sites</a>
+        <a href="https://github.com/seizue/Shuka/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener noreferrer">Contributing</a>
+        <a href="https://github.com/seizue/Shuka/blob/main/LICENSE" target="_blank" rel="noopener noreferrer">License</a>
+      </nav>
+    </div>
+  </footer>
+
+  <script src="./script.js"></script>
+</body>
+</html>
